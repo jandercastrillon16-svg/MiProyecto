@@ -1,0 +1,90 @@
+@using Microsoft.AspNetCore.Components
+@using System.Globalization
+
+<div class="App">
+    <header class="hero">
+        <h1>Catálogo de Autos Exclusivos</h1>
+        <p>Encuentra tu próximo vehículo de lujo</p>
+    </header>
+
+    <div class="catalog-container">
+        <div class="auto-grid">
+            @foreach (var auto in Autos)
+            {
+                <AutoCard
+                    Nombre="@auto.Nombre"
+                    Marca="@auto.Marca"
+                    Modelo="@auto.Modelo"
+                    Anio="@auto.Anio"
+                    Precio="@auto.Precio"
+                    Imagen="@auto.Imagen"
+                    AddToCart="@(() => AddToCart(auto))" />
+            }
+        </div>
+
+        @if (Cart.Count > 0)
+        {
+            <div class="cart-container">
+                <h2>Carrito de compras (@Cart.Count)</h2>
+                <ul>
+                    @for (int i = 0; i < Cart.Count; i++)
+                    {
+                        <li>
+                            @Cart[i].Nombre - @Cart[i].Precio.ToString("C0", new CultureInfo("es-CO"))
+                            <button class="remove-btn" @onclick="() => RemoveFromCart(i)">Eliminar</button>
+                        </li>
+                    }
+                </ul>
+                <p><strong>Total:</strong> @TotalCOP</p>
+            </div>
+        }
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Catálogo de Autos | Todos los derechos reservados a JANDER</p>
+    </footer>
+</div>
+
+@code {
+    // Carrito
+    private List<Auto> Cart = new();
+
+    // Lista de autos
+    private List<Auto> Autos = new()
+    {
+        new() { Nombre="Model S", Marca="Tesla", Modelo="Plaid", Anio=2023, Precio=799990000, Imagen="/images/tesla.jpg" },
+        new() { Nombre="Mustang", Marca="Ford", Modelo="GT500", Anio=2022, Precio=559990000, Imagen="/images/mustang.jpg" },
+        new() { Nombre="Civic", Marca="Honda", Modelo="Type R", Anio=2021, Precio=250000000, Imagen="/images/civic.jpg" },
+        new() { Nombre="M4", Marca="BMW", Modelo="Competition", Anio=2023, Precio=680000000, Imagen="/images/bmwm4.jpg" },
+        new() { Nombre="488 GTB", Marca="Ferrari", Modelo="Coupé", Anio=2020, Precio=1200000000, Imagen="/images/Ferrari488.jpg" },
+        new() { Nombre="R8", Marca="Audi", Modelo="V10 Plus", Anio=2021, Precio=950000000, Imagen="/images/audir8.jpg" },
+        new() { Nombre="TT RS", Marca="Audi", Modelo="Coupe", Anio=2014, Precio=125000000, Imagen="/images/auditt.jpg" },
+        new() { Nombre="GranTurismo", Marca="Maserati", Modelo="V8", Anio=2016, Precio=800000000, Imagen="/images/maserati.jpg" },
+        new() { Nombre="GT3-RS", Marca="Porsche", Modelo="Coupe", Anio=2020, Precio=1600000000, Imagen="/images/911.jpg" },
+        new() { Nombre="AMG GT 53", Marca="Mercedes", Modelo="Coupe", Anio=2017, Precio=1000000000, Imagen="/images/amg.jpg" },
+        new() { Nombre="Aventador", Marca="Lamborghini", Modelo="V12", Anio=2011, Precio=1500000000, Imagen="/images/aventador.jpg" },
+        new() { Nombre="Chiron Sport", Marca="Bugatti", Modelo="V16", Anio=2023, Precio=15000000000, Imagen="/images/chiron.jpg" },
+        new() { Nombre="Regera", Marca="Koenigsegg", Modelo="V8", Anio=2016, Precio=11000000000, Imagen="/images/regera.jpg" },
+        new() { Nombre="Wraith", Marca="Rolls Royce", Modelo="Coupe V12", Anio=2015, Precio=900000000, Imagen="/images/rolls.jpg" },
+        new() { Nombre="Charger", Marca="Dodge", Modelo="STR", Anio=2013, Precio=300000000, Imagen="/images/str.jpg" },
+        new() { Nombre="TRX", Marca="RAM", Modelo="1500", Anio=2023, Precio=600000000, Imagen="/images/trx.jpg" },
+    };
+
+    // 🔥 Carrito
+    private void AddToCart(Auto auto) => Cart.Add(auto);
+    private void RemoveFromCart(int index) => Cart.RemoveAt(index);
+
+    private string TotalCOP => Cart.Sum(c => c.Precio).ToString("C0", new CultureInfo("es-CO"));
+
+    // Clase Auto
+    public class Auto
+    {
+        public string Nombre { get; set; } = string.Empty;
+        public string Marca { get; set; } = string.Empty;
+        public string Modelo { get; set; } = string.Empty;
+        public int Anio { get; set; }
+        public decimal Precio { get; set; }
+        public string Imagen { get; set; } = string.Empty;
+    }
+}
+

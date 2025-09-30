@@ -1,0 +1,25 @@
+@inherits LayoutComponentBase
+@using MiProyecto.Components
+
+<div class="app-layout">
+    <header>
+        <MyNavMenu Items="@MenuItems" />
+    </header>
+
+    <main>
+        @Body
+    </main>
+</div>
+
+@code {
+    // Items del menú
+    private List<NavItem> MenuItems = new()
+    {
+        new() { Label = "Inicio", Link = "/" },
+        new() { Label = "Catálogo", Link = "/catalogo" },
+        new() { Label = "Contacto", Link = "/contacto" }
+    };
+}
+
+
+

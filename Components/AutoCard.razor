@@ -1,0 +1,29 @@
+@using Microsoft.AspNetCore.Components
+
+<div class="auto-card">
+    <img class="auto-image" src="@Imagen" alt="@Nombre" />
+    <div class="auto-card-info">
+        <h3>@Nombre</h3>
+        <p class="auto-modelo">
+            @Marca - @Modelo <span class="auto-anio">(@Anio)</span>
+        </p>
+        <p class="auto-precio">@PrecioCOP</p>
+
+        <button class="btn-carrito" @onclick="AddToCart">
+            <span class="icono-carrito">🛒</span> Comprar
+        </button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Nombre { get; set; } = string.Empty;
+    [Parameter] public string Marca { get; set; } = string.Empty;
+    [Parameter] public string Modelo { get; set; } = string.Empty;
+    [Parameter] public int Anio { get; set; }
+    [Parameter] public decimal Precio { get; set; }
+    [Parameter] public string Imagen { get; set; } = string.Empty;
+    [Parameter] public EventCallback AddToCart { get; set; }
+
+    // Formato de precio en COP
+    private string PrecioCOP => Precio.ToString("C0", new System.Globalization.CultureInfo("es-CO"));
+}

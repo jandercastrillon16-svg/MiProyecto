@@ -1,0 +1,39 @@
+@using Microsoft.AspNetCore.Components
+
+<div class="login-container">
+    <EditForm OnValidSubmit="HandleSubmit">
+        <div class="login-form">
+            <h2>Iniciar sesión</h2>
+
+            @if (!string.IsNullOrEmpty(Error))
+            {
+                <p class="error">@Error</p>
+            }
+
+            <TextInput @bind-Value="Username" Placeholder="Usuario" />
+            <TextInput @bind-Value="Password" Placeholder="Contraseña" Type="password" />
+            <Button Text="Ingresar" Color="#0d47a1" OnClick="HandleSubmit" />
+        </div>
+    </EditForm>
+</div>
+
+@code {
+    [Parameter] public EventCallback<(string Username, string Password)> OnLogin { get; set; }
+
+    private string Username { get; set; } = string.Empty;
+    private string Password { get; set; } = string.Empty;
+    private string Error { get; set; } = string.Empty;
+
+    private async Task HandleSubmit()
+    {
+        if (Username == "admin" && Password == "1234")
+        {
+            Error = string.Empty;
+            await OnLogin.InvokeAsync((Username, Password));
+        }
+        else
+        {
+            Error = "Usuario o contraseña incorrectos";
+        }
+    }
+}

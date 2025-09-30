@@ -1,0 +1,10 @@
+<button class="btn" style="background-color:@Color" @onclick="OnClick">
+    @Text
+</button>
+
+@code {
+    [Parameter] public string Text { get; set; }
+    [Parameter] public string Color { get; set; } = "#0d47a1";
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+}
+@using Microsoft.AspNetCore.Components.Web

@@ -1,0 +1,96 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<nav class="nav-menu @(menuOpen ? "active" : "") @(showNav ? "show" : "hide")">
+    <!-- Botón Hamburger -->
+    <div class="hamburger" @onclick="ToggleMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Menú de links -->
+    <ul class="menu-items">
+        @if (Items != null)
+        {
+            @foreach (var item in Items)
+            {
+                <li>
+                    <a href="@item.Link">@item.Label</a>
+                </li>
+            }
+        }
+    </ul>
+
+    <!-- Carrusel de logos -->
+    <div class="brand-logos">
+        <div class="brand-logos-track">
+            @foreach (var logo in Logos)
+            {
+                <img src="@logo" class="logo-marca" />
+            }
+        </div>
+    </div>
+
+    <!-- Botón cerrar sesión -->
+    @if (IsLoggedIn)
+    {
+        <div class="logout-nav">
+            <Button Text="Cerrar sesión" Color="#d32f2f" OnClick="OnLogoutClick" />
+        </div>
+    }
+</nav>
+
+@code {
+    // Parámetros
+    [Parameter] public List<NavItem>? Items { get; set; }
+    [Parameter] public EventCallback OnLogout { get; set; }
+    [Parameter] public bool IsLoggedIn { get; set; }
+
+    // Variables internas
+    private bool menuOpen = false;
+    private bool showNav = true;
+    private double lastScrollY = 0;
+
+    // Logos del carrusel
+    private List<string> Logos = new()
+    {
+        "/images/logobmw.png", "/images/logoferrari.png", "/images/logolambo.png", "/images/logoaudi.png",
+        "/images/logoford.png", "/images/logochevrolet.png", "/images/logomercedes.png", "/images/logoporsche.png",
+        "/images/logomaserati.png", "/images/logokoe.png", "/images/logotesla.png", "/images/logododge.png",
+        // Duplicados para animación infinita
+        "/images/logobmw.png", "/images/logoferrari.png", "/images/logolambo.png", "/images/logoaudi.png",
+        "/images/logoford.png", "/images/logochevrolet.png", "/images/logomercedes.png", "/images/logoporsche.png",
+        "/images/logomaserati.png", "/images/logokoe.png", "/images/logotesla.png", "/images/logododge.png"
+    };
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Inicializar JS interop para detectar scroll
+            _ = JS.InvokeVoidAsync("initScrollNavMenu", DotNetObjectReference.Create(this));
+        }
+    }
+
+    private void ToggleMenu()
+    {
+        menuOpen = !menuOpen;
+    }
+
+    private async Task OnLogoutClick(MouseEventArgs e)
+    {
+        await OnLogout.InvokeAsync(null);
+    }
+
+    // Método que llamará JS para manejar scroll
+    [JSInvokable]
+    public void SetShowNav(bool value)
+    {
+        showNav = value;
+        StateHasChanged();
+    }
+
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+}
+
+

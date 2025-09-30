@@ -1,0 +1,14 @@
+<input
+    class="text-input"
+    type="@Type"
+    @bind="Value"
+    placeholder="@Placeholder"
+/>
+
+@code {
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public string Placeholder { get; set; } = string.Empty;
+    [Parameter] public string Type { get; set; } = "text";
+}
+@using Microsoft.AspNetCore.Components

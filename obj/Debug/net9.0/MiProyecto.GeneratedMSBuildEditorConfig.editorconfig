@@ -1,0 +1,65 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = MiProyecto
+build_property.RootNamespace = MiProyecto
+build_property.ProjectDir = C:\Users\jande\MiProyecto\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\jande\MiProyecto
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/jande/MiProyecto/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jande/MiProyecto/Layout/AppLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEFwcExheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jande/MiProyecto/Pages/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jande/MiProyecto/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jande/MiProyecto/Components/AutoCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBdXRvQ2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-szzpgwe16f
+
+[C:/Users/jande/MiProyecto/Components/Button.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xCdXR0b24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-4d8iqouuu3
+
+[C:/Users/jande/MiProyecto/Components/LoginForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMb2dpbkZvcm0ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-klow4sv9cq
+
+[C:/Users/jande/MiProyecto/Components/MiApp.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNaUFwcC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-hs52z7pdm0
+
+[C:/Users/jande/MiProyecto/Components/MyNavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNeU5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-txxdoc3216
+
+[C:/Users/jande/MiProyecto/Components/TextInput.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xUZXh0SW5wdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-be09hz9ohf
